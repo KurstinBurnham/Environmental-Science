@@ -14,17 +14,18 @@
     <div class="brand">Forest Loss <span>&amp; Bird Resilience</span></div>
     <nav>
       <a href="index.html">Home</a>
-      <a href="question.html">The question</a>
-      <a href="forest.html">Forest change</a>
-      <a href="birds.html">Bird response</a>
+      <a href="question.html">Question</a>
+      <a href="forest.html">Forest</a>
+      <a href="birds.html">Birds</a>
       <a href="winners.html">Winners &amp; losers</a>
-      <a href="traits.html">What makes a bird resilient?</a>
+      <a href="traits.html">Traits</a>
+      <a href="evolution.html">Evolution</a>
       <a href="fragmentation.html">Fragmentation</a>
       <a href="conservation.html">Conservation</a>
-      <a href="species.html">Species profiles</a>
+      <a href="species.html">Species</a>
       <a href="methods.html">Methods</a>
       <a href="limitations.html">Limitations</a>
-      <a href="data.html" aria-current="page">Data &amp; code</a>
+      <a href="data.html" aria-current="page">Data</a>
       <a href="about.html">About</a>
 </nav>
   </div>
@@ -40,6 +41,7 @@
   limitations.md
   references.md
   src/           download, clean, join, analyze, plot
+  analysis/notebooks/
   data/raw/      official downloads (large rasters gitignored)
   data/processed/
   data/metadata/ download_log.csv, data_dictionary.md
@@ -49,6 +51,7 @@
 <pre class="note">python src/download_data.py
 python src/run_all.py</pre>
 <p>Every download row has URL, bytes, HTTP status, and SHA-256. If a source failed (PIF Excel), the failure is in the log and the analysis uses the documented fallback.</p>
+<p>A walk-through of the saved result tables is in <span class="mono">analysis/notebooks/01_key_results.ipynb</span>.</p>
 <p>Application-length summaries: <span class="mono">results/application_texts.md</span>.</p>
 
 </main>

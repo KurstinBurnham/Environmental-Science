@@ -14,17 +14,18 @@
     <div class="brand">Forest Loss <span>&amp; Bird Resilience</span></div>
     <nav>
       <a href="index.html">Home</a>
-      <a href="question.html">The question</a>
-      <a href="forest.html" aria-current="page">Forest change</a>
-      <a href="birds.html">Bird response</a>
+      <a href="question.html">Question</a>
+      <a href="forest.html" aria-current="page">Forest</a>
+      <a href="birds.html">Birds</a>
       <a href="winners.html">Winners &amp; losers</a>
-      <a href="traits.html">What makes a bird resilient?</a>
+      <a href="traits.html">Traits</a>
+      <a href="evolution.html">Evolution</a>
       <a href="fragmentation.html">Fragmentation</a>
       <a href="conservation.html">Conservation</a>
-      <a href="species.html">Species profiles</a>
+      <a href="species.html">Species</a>
       <a href="methods.html">Methods</a>
       <a href="limitations.html">Limitations</a>
-      <a href="data.html">Data &amp; code</a>
+      <a href="data.html">Data</a>
       <a href="about.html">About</a>
 </nav>
   </div>
@@ -37,7 +38,9 @@
 <figure class="plot"><img src="data/03_forest_cover_2000_map.png" alt="Map of year-2000 forest cover by county"><figcaption>Year-2000 forest as percent of land (canopy ≥30%). Hansen GFC v1.12; Census 2024 county-equivalents. Connecticut units are planning regions.</figcaption></figure>
 <figure class="plot"><img src="data/04_forest_loss_map.png" alt="Map of tree-cover loss"><figcaption>Gross tree-cover loss 2001–2024 as a percent of year-2000 forest. Highest rates are in northern Maine.</figcaption></figure>
 <figure class="plot"><img src="data/01_annual_forest_loss.png" alt="Bar chart of annual loss"><figcaption>Annual gross loss, region-wide. Not net change. Harvest years can appear as spikes.</figcaption></figure>
+<figure class="plot"><img src="data/21_annual_loss_by_state.png" alt="Annual loss by state"><figcaption>Same annual series split by state. Y-axis scales differ: Maine’s mapped loss is much larger than southern New England.</figcaption></figure>
 <figure class="plot"><img src="data/02_inferred_remaining_forest.png" alt="Line chart of remaining forest proxy"><figcaption>Proxy remaining 2000-forest after cumulative loss. This is not observed canopy in each year; gain after 2012 is missing.</figcaption></figure>
+<figure class="plot"><img src="data/22_loss_hotspot_quintile_map.png" alt="Upper quintile of loss"><figcaption>County-equivalents in the upper quintile of loss as a percent of year-2000 forest. These units are mostly northern industrial forest.</figcaption></figure>
 <h2>Where loss is concentrated</h2>
 <table>
 <tr><th>State</th><th>2000 forest (km²)</th><th>Gross loss (km²)</th><th>Loss %</th></tr>
@@ -50,6 +53,8 @@
 </table>
 <h2>Mapped drivers</h2>
 <p>The WRI/Google DeepMind 1 km product (v1.2, 2001–2024) assigns one dominant driver per cell. Among 68 county-equivalents the zonal mode was logging in 45, settlements and infrastructure in 22, and permanent agriculture in 1. A 1 km class is not a timber-sale record.</p>
+<figure class="plot"><img src="data/19_dominant_driver_map.png" alt="Dominant loss-driver map"><figcaption>Zonal mode of the 1 km driver raster. Logging dominates northern industrial forest; settlements dominate many southern units.</figcaption></figure>
+<figure class="plot"><img src="data/20_loss_vs_population_change.png" alt="Loss versus population change"><figcaption>Exploratory: 2020–2024 population change vs 2001–2024 tree-cover loss (ρ = 0.30, n = 68). This is a confounder plot, not a causal model of why trees were cut.</figcaption></figure>
 <div class="note">Causes are assigned only where this layer exists. Wildfire is not the regional story in these data. Data-center footprints were not available as a reliable public layer for this geography and were not forced into the narrative.</div>
 
 </main>

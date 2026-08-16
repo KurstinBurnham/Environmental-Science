@@ -21,6 +21,17 @@
     "ci95_high_forest2000_pct_of_land": 0.32238545657045914,
     "p_forest2000_pct_of_land": 0.017640743624013938
   },
+  "shannon_spearman": {
+    "n": 137,
+    "rho": 0.17276961562155804,
+    "p": 0.043498032097203876
+  },
+  "simpson_spearman": {
+    "n": 137,
+    "rho": 0.08696118879160676,
+    "p": 0.31228258130931563
+  },
+  "diversity_note": "Shannon and Simpson are computed on BBS count-index proportions. They were not part of the pre-specified H1 support rule.",
   "ols_adjusted": {
     "n": 99,
     "ok": true,

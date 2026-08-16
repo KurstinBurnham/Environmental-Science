@@ -14,17 +14,18 @@
     <div class="brand">Forest Loss <span>&amp; Bird Resilience</span></div>
     <nav>
       <a href="index.html">Home</a>
-      <a href="question.html">The question</a>
-      <a href="forest.html">Forest change</a>
-      <a href="birds.html" aria-current="page">Bird response</a>
+      <a href="question.html">Question</a>
+      <a href="forest.html">Forest</a>
+      <a href="birds.html" aria-current="page">Birds</a>
       <a href="winners.html">Winners &amp; losers</a>
-      <a href="traits.html">What makes a bird resilient?</a>
+      <a href="traits.html">Traits</a>
+      <a href="evolution.html">Evolution</a>
       <a href="fragmentation.html">Fragmentation</a>
       <a href="conservation.html">Conservation</a>
-      <a href="species.html">Species profiles</a>
+      <a href="species.html">Species</a>
       <a href="methods.html">Methods</a>
       <a href="limitations.html">Limitations</a>
-      <a href="data.html">Data &amp; code</a>
+      <a href="data.html">Data</a>
       <a href="about.html">About</a>
 </nav>
   </div>
@@ -35,8 +36,11 @@
 
 <p class="lede">137 BBS routes have late-period richness (2011–2024, no 2020). 95 have enough years to compare an early window (2001–2010) with that late window.</p>
 <figure class="plot"><img src="data/06_richness_map.png" alt="Map of BBS richness"><figcaption>Observed native-species richness at route start points. This is not a density map and not a route-path map.</figcaption></figure>
+<figure class="plot"><img src="data/16_specialist_richness_map.png" alt="Map of forest-specialist richness"><figcaption>Forest-specialist richness (AVONET Forest + dense) at the same start points. The north–south gradient is stronger than for all-bird richness.</figcaption></figure>
+<figure class="plot"><img src="data/17_richness_by_forest_quartile.png" alt="Richness by forest quartile"><figcaption>Descriptive boxplots. Specialist richness rises across forest quartiles; total richness does not show a comparable step.</figcaption></figure>
 <h2>H1. All birds vs forest cover — not supported</h2>
 <figure class="plot"><img src="data/07_forest_vs_richness.png" alt="Scatter of forest vs all-bird richness"><figcaption>Spearman ρ = 0.09, p = 0.29. OLS slope is slightly positive (CI 0.03–0.32) but the pre-specified rule required both tests. H1 fails that rule.</figcaption></figure>
+<figure class="plot"><img src="data/18_shannon_vs_forest.png" alt="Shannon diversity versus forest"><figcaption>Exploratory Shannon H′ vs forest (ρ = 0.17, p = 0.043, n = 137). This was not part of the H1 support rule. Simpson diversity was not associated with forest (ρ = 0.09, p = 0.31).</figcaption></figure>
 <h2>H2. Specialists vs non-forest species — supported</h2>
 <div class="split">
 <figure class="plot"><img src="data/08_forest_vs_specialists.png" alt="Specialist scatter"><figcaption>Forest specialists (AVONET Forest + dense): ρ = 0.69, R² = 0.52.</figcaption></figure>
