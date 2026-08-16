@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Methods — Forest Loss & Bird Resilience</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="brand">Forest Loss <span>&amp; Bird Resilience</span></div>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="question.html">The question</a>
+      <a href="forest.html">Forest change</a>
+      <a href="birds.html">Bird response</a>
+      <a href="winners.html">Winners &amp; losers</a>
+      <a href="traits.html">What makes a bird resilient?</a>
+      <a href="fragmentation.html">Fragmentation</a>
+      <a href="conservation.html">Conservation</a>
+      <a href="species.html">Species profiles</a>
+      <a href="methods.html" aria-current="page">Methods</a>
+      <a href="limitations.html">Limitations</a>
+      <a href="data.html">Data &amp; code</a>
+      <a href="about.html">About</a>
+</nav>
+  </div>
+</header>
+<main>
+<p class="kicker">Methods · GIS · statistics · AI</p>
+<h1>How the analysis was done</h1>
+
+<p class="lede">Full write-up: methodology.md in the repository. This page is the short version.</p>
+<h2>Datasets</h2>
+<ul class="plain">
+<li>Hansen GFC v1.12 — tree cover 2000, loss 2001–2024, two 10° tiles covering New England.</li>
+<li>USGS BBS 1966–2024 (DOI 10.5066/P14SNUV4) and official trends 1966–2022 (DOI 10.5066/P9IU1UZ6).</li>
+<li>AVONET (Tobias et al. 2022).</li>
+<li>WRI/DeepMind drivers v1.2 (Zenodo 10.5281/zenodo.15366671).</li>
+<li>Census boundaries, PEP population, TIGER primary/secondary roads; NOAA ClimDiv.</li>
+</ul>
+<p>eBird and PIF ACAD Excel were evaluated. eBird was not used. PIF Excel was not obtained (404 on candidate static URLs).</p>
+<h2>GIS</h2>
+<p>Tiles mosaicked and aggregated to ~90 m. Forest = canopy ≥30% on land. Route metrics: 20 km buffer on the start point (no current official path shapefile). Fragmentation: 4-connected patches and edge density on remaining forest. Areas use a cosine-latitude pixel-size approximation.</p>
+<h2>Statistics</h2>
+<p>Spearman; OLS with 95% CI; interaction model for H2; Mann–Whitney for H5. Controls added only when residual degrees of freedom met a 10-observations-per-coefficient rule. Spatial autocorrelation was not given a full GLS treatment; latitude was included as a geographic control in the adjusted H1 model.</p>
+<h2>AI disclosure</h2>
+<p>AI tools were used for research assistance, coding, data cleaning, exploratory analysis, visualization, and documentation. Original datasets were downloaded from official URLs and logged with SHA-256 hashes. Calculations live in <span class="mono">src/</span>. Sources are listed in references.md. Conclusions were checked against the JSON/CSV outputs: if a hypothesis failed its pre-specified rule, the website says so.</p>
+
+</main>
+<footer><div class="wrap">Kurstin Burnham · Independent portfolio project · Public data only</div></footer>
+</body>
+</html>

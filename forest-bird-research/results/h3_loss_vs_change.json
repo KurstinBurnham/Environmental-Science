@@ -1,0 +1,34 @@
+{
+  "spearman_richness_change": {
+    "n": 95,
+    "rho": -0.027057860148060157,
+    "p": 0.7946448986189019
+  },
+  "ols_richness_change": {
+    "n": 95,
+    "ok": true,
+    "r2": 0.0009648197648725043,
+    "adj_r2": -0.00977749400109662,
+    "coef_const": -0.6533071943639895,
+    "se_const": 1.0734248707451368,
+    "ci95_low_const": -2.7849162502536124,
+    "ci95_high_const": 1.4783018615256331,
+    "p_const": 0.5442604620222579,
+    "coef_loss_pct_of_forest2000": -0.038490587752073015,
+    "se_loss_pct_of_forest2000": 0.12843410499548372,
+    "ci95_low_loss_pct_of_forest2000": -0.2935352664759865,
+    "ci95_high_loss_pct_of_forest2000": 0.21655409097184045,
+    "p_loss_pct_of_forest2000": 0.7650813993110255
+  },
+  "n_routes_enough_for_change": 95,
+  "specialist_change_spearman": {
+    "n": 95,
+    "rho": 0.03472844344904815,
+    "p": 0.7382959661805497
+  },
+  "generalist_change_spearman": {
+    "n": 95,
+    "rho": 0.07718365061590146,
+    "p": 0.457212813632147
+  }
+}

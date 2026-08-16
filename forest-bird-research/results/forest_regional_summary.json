@@ -1,0 +1,11 @@
+{
+  "n_counties": 68,
+  "forest2000_km2": 144935.14317720782,
+  "loss_km2_2001_2024": 14917.254585057151,
+  "loss_pct_of_forest2000": 10.292365438807533,
+  "mean_county_forest2000_pct": 81.93855140257692,
+  "median_county_forest2000_pct": 86.69293702105878,
+  "mean_county_loss_pct": 5.873377716718227,
+  "note": "Areas use an approximate 90 m pixel area that varies with latitude. Loss is gross stand-replacement tree-cover loss, including harvest. Remaining forest is 2000 forest minus subsequent loss, not a 2024 canopy map.",
+  "driver_mode": "Logging"
+}

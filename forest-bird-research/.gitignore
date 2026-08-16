@@ -1,0 +1,30 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.ipynb_checkpoints/
+.DS_Store
+
+# Raw rasters and archives — restore with src/download_data.py
+data/raw/**/*.tif
+data/raw/**/*.tiff
+data/raw/**/*.zip
+data/raw/**/*.xlsx
+data/raw/hansen/
+data/raw/wri_drivers/
+data/raw/bbs/*.zip
+data/raw/bbs/*.csv
+data/raw/bbs/*.xml
+data/raw/bbs/states_unzipped/
+data/raw/bbs_trends/
+data/raw/avonet/
+data/raw/census/
+data/raw/noaa_climdiv/
+data/raw/pif/
+data/raw/massgis/
+
+# Intermediate rasters and bulky regenerable tables
+data/processed/**/*.tif
+data/processed/**/*.tiff
+data/processed/bbs_ne_counts.csv
+data/processed/rasters/
