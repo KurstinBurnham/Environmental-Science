@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bird response — Forest Loss & Bird Resilience</title>
+  <meta name="description" content="Independent New England analysis of forest change and breeding birds. Public data only. Associations reported; causation and evolutionary adaptation are not claimed.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header>
+  <div class="bar">
+    <a class="brand" href="index.html">Forest Loss <span>&amp; Bird Resilience</span></a>
+    <input type="checkbox" id="nav-toggle">
+    <label class="nav-btn" for="nav-toggle">Menu</label>
+    <nav><a href="index.html">Overview</a>
+      <a href="question.html">Question</a>
+      <a href="forest.html">Forest</a>
+      <a href="birds.html" aria-current="page">Birds</a>
+      <a href="species.html">Species</a>
+      <a href="conservation.html">Conservation</a>
+      <a href="methods.html">Methods</a>
+      <a href="about.html">About</a></nav>
+  </div>
+</header>
+<main id="content">
+<p class="kicker">Parts II–IV</p>
+<h1>How bird communities line up with forest</h1>
+
+<p class="lede">137 BBS routes have late-period richness (2011–2024, no 2020). 95 have enough years to compare an early window (2001–2010) with that late window.</p>
+<figure class="plot"><img src="data/06_richness_map.png" alt="Map of BBS richness"><figcaption>Observed native-species richness at route start points. This is not a density map and not a route-path map.</figcaption></figure>
+<figure class="plot"><img src="data/16_specialist_richness_map.png" alt="Map of forest-specialist richness"><figcaption>Forest-specialist richness (AVONET Forest + dense) at the same start points. The north–south gradient is stronger than for all-bird richness.</figcaption></figure>
+<figure class="plot"><img src="data/17_richness_by_forest_quartile.png" alt="Richness by forest quartile"><figcaption>Descriptive boxplots. Specialist richness rises across forest quartiles; total richness does not show a comparable step.</figcaption></figure>
+<h2>H1. All birds vs forest cover — not supported</h2>
+<figure class="plot"><img src="data/07_forest_vs_richness.png" alt="Scatter of forest vs all-bird richness"><figcaption>Spearman ρ = 0.09, p = 0.29. OLS slope is slightly positive (CI 0.03–0.32) but the pre-specified rule required both tests. H1 fails that rule.</figcaption></figure>
+<figure class="plot"><img src="data/18_shannon_vs_forest.png" alt="Shannon diversity versus forest"><figcaption>Exploratory Shannon H′ vs forest (ρ = 0.17, p = 0.043, n = 137). This was not part of the H1 support rule. Simpson diversity was not associated with forest (ρ = 0.09, p = 0.31).</figcaption></figure>
+<h2>H2. Specialists vs non-forest species — supported</h2>
+<div class="split">
+<figure class="plot"><img src="data/08_forest_vs_specialists.png" alt="Specialist scatter"><figcaption>Forest specialists (AVONET Forest + dense): ρ = 0.69, R² = 0.52.</figcaption></figure>
+<figure class="plot"><img src="data/09_forest_vs_generalists.png" alt="Non-forest scatter"><figcaption>Non-forest species: ρ = −0.20. Interaction CI 0.52–0.84.</figcaption></figure>
+</div>
+<h2>H3. Loss vs change over time — not supported</h2>
+<figure class="plot"><img src="data/10_loss_vs_specialist_change.png" alt="Loss versus specialist change"><figcaption>Specialist count-index change vs 2001–2024 loss: ρ = 0.03, p = 0.74. All-bird richness change is also null. A spatial habitat pattern is not a detected 24-year loss response.</figcaption></figure>
+<div class="callout">BBS numbers on this page are observed counts. They are not populations, densities, or occupancy probabilities.</div>
+
+<div class="pager"><a href="forest.html"><span class="dir">Previous</span>Forest change</a><a href="winners.html" style="margin-left:auto;text-align:right"><span class="dir">Next</span>Species ranks</a></div>
+</main>
+<footer>
+  <div class="wrap">
+    <strong>Kurstin Burnham</strong> · Independent environmental-science portfolio · Public data only
+    <div class="links">
+      <a href="index.html">Overview</a>
+      <a href="winners.html">Ranks</a>
+      <a href="traits.html">Traits</a>
+      <a href="evolution.html">Evolution</a>
+      <a href="fragmentation.html">Fragmentation</a>
+      <a href="limitations.html">Limitations</a>
+      <a href="data.html">Data</a>
+      <a href="figures.html">All figures</a>
+      <a href="https://github.com/KurstinBurnham/Environmental-Science">GitHub</a>
+    </div>
+    <p>BBS counts are a roadside index, not abundance. Hansen loss includes harvest. Remaining forest is year-2000 forest minus later loss — not a 2024 canopy map.</p>
+  </div>
+</footer>
+</body>
+</html>

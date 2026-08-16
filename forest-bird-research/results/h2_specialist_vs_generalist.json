@@ -1,0 +1,70 @@
+{
+  "specialist_spearman": {
+    "n": 137,
+    "rho": 0.6925954387653255,
+    "p": 6.916712993962188e-21
+  },
+  "generalist_spearman": {
+    "n": 137,
+    "rho": -0.20299842258487222,
+    "p": 0.017355390751882114
+  },
+  "specialist_ols": {
+    "n": 137,
+    "ok": true,
+    "r2": 0.5190597495822353,
+    "adj_r2": 0.5154972292087705,
+    "coef_const": -13.950650737240503,
+    "se_const": 3.4850878594049126,
+    "ci95_low_const": -20.843082082285875,
+    "ci95_high_const": -7.058219392195129,
+    "p_const": 0.00010270198257684803,
+    "coef_forest2000_pct_of_land": 0.4790945824887025,
+    "se_forest2000_pct_of_land": 0.03969092879979342,
+    "ci95_low_forest2000_pct_of_land": 0.40059813912489806,
+    "ci95_high_forest2000_pct_of_land": 0.557591025852507,
+    "p_forest2000_pct_of_land": 3.285649844287068e-23
+  },
+  "generalist_ols": {
+    "n": 137,
+    "ok": true,
+    "r2": 0.0546642230968889,
+    "adj_r2": 0.047661735860569654,
+    "coef_const": 50.29199357109615,
+    "se_const": 6.278019253100663,
+    "ci95_low_const": 37.87600337787963,
+    "ci95_high_const": 62.70798376431267,
+    "p_const": 4.730918166552364e-13,
+    "coef_forest2000_pct_of_land": -0.19976785253914658,
+    "se_forest2000_pct_of_land": 0.07149903395006485,
+    "ci95_low_forest2000_pct_of_land": -0.341170939812257,
+    "ci95_high_forest2000_pct_of_land": -0.058364765266036206,
+    "p_forest2000_pct_of_land": 0.00596411076313655
+  },
+  "interaction": {
+    "n": 274,
+    "ok": true,
+    "r2": 0.321047300707212,
+    "adj_r2": 0.3135033818261811,
+    "coef_const": 50.29199357109788,
+    "se_const": 5.077369551750044,
+    "ci95_low_const": 40.29572413781684,
+    "ci95_high_const": 60.288263004378926,
+    "p_const": 6.245675116875838e-20,
+    "coef_forest2000_pct_of_land": -0.19976785253915952,
+    "se_forest2000_pct_of_land": 0.05782508834745967,
+    "ci95_low_forest2000_pct_of_land": -0.31361325166423454,
+    "ci95_high_forest2000_pct_of_land": -0.0859224534140845,
+    "p_forest2000_pct_of_land": 0.000639576524896766,
+    "coef_is_specialist": -64.24264430833672,
+    "se_is_specialist": 7.180484881264928,
+    "ci95_low_is_specialist": -78.37950411401802,
+    "ci95_high_is_specialist": -50.105784502655425,
+    "p_is_specialist": 6.00133398045444e-17,
+    "coef_forest_x_spec": 0.6788624350278359,
+    "se_forest_x_spec": 0.08177702418639703,
+    "ci95_low_forest_x_spec": 0.5178607275713824,
+    "ci95_high_forest_x_spec": 0.8398641424842895,
+    "p_forest_x_spec": 4.98776651531821e-15
+  }
+}

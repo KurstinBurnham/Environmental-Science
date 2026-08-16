@@ -1,0 +1,20 @@
+{
+  "attempted": true,
+  "used": false,
+  "reason": "A single Forest Resilience Index was not used. The primary empirical quantity is the species\u2013forest Spearman correlation. Adding AVONET habitat into the same score would mix an independent classification with the result it is meant to explain. Official USGS trends are reported beside the correlation instead of being averaged into it. Components are presented separately.",
+  "components_considered": [
+    "rho_forest (from this analysis \u2014 NOT independent of the ranking we want)",
+    "AVONET Habitat.Density / Habitat (independent trait)",
+    "official USGS BBS regional trend (independent analysis, if joined)"
+  ],
+  "rho_forest_vs_official_trend": {
+    "n": 116,
+    "rho": 0.022812065717847448,
+    "p": 0.8079555736507156
+  },
+  "rho_forest_vs_habitat_density": {
+    "n": 127,
+    "rho": -0.29511293912444836,
+    "p": 0.0007565746351338686
+  }
+}

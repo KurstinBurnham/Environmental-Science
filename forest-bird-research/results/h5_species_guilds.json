@@ -1,0 +1,13 @@
+{
+  "n_species_modeled": 127,
+  "n_joined_avonet": 127,
+  "n_unmatched_avonet": 0,
+  "specialist_mean_rho": 0.16686825584672377,
+  "nonforest_mean_rho": -0.1260749211732665,
+  "n_specialists": 40,
+  "n_nonforest": 49,
+  "mannwhitney_specialist_gt_generalist": {
+    "U": 1487.0,
+    "p": 1.473383967257648e-05
+  }
+}

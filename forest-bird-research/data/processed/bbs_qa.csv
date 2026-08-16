@@ -1,0 +1,10 @@
+item,value
+unmatched_AOU_codes_dropped,0
+ne_routes_in_routes_csv,193
+acceptable_runs_2001_2024,2236
+count_rows_after_runtype_and_id,131321
+routes_with_late_community,140
+routes_enough_for_change,95
+late_routes_surveyed,140
+year_2020_included,0
+introduced_species_excluded_from_community,"Columba livia,Cygnus olor,Passer domesticus,Phasianus colchicus,Sturnus vulgaris"

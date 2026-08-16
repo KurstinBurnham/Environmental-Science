@@ -1,0 +1,83 @@
+{
+  "question": "Do routes with greater year-2000 tree-cover (forest %) have higher late-period observed richness?",
+  "spearman": {
+    "n": 137,
+    "rho": 0.0901458014569213,
+    "p": 0.29482459847800563
+  },
+  "ols_unadjusted": {
+    "n": 137,
+    "ok": true,
+    "r2": 0.04100450180939852,
+    "adj_r2": 0.03390083145243117,
+    "coef_const": 40.29412914129181,
+    "se_const": 6.4624726326402255,
+    "ci95_low_const": 27.513346923849216,
+    "ci95_high_const": 53.07491135873441,
+    "p_const": 5.396815404034665e-09,
+    "coef_forest2000_pct_of_land": 0.17682783005920116,
+    "se_forest2000_pct_of_land": 0.07359973449178266,
+    "ci95_low_forest2000_pct_of_land": 0.03127020354794316,
+    "ci95_high_forest2000_pct_of_land": 0.32238545657045914,
+    "p_forest2000_pct_of_land": 0.017640743624013938
+  },
+  "shannon_spearman": {
+    "n": 137,
+    "rho": 0.17276961562155804,
+    "p": 0.043498032097203876
+  },
+  "simpson_spearman": {
+    "n": 137,
+    "rho": 0.08696118879160676,
+    "p": 0.31228258130931563
+  },
+  "diversity_note": "Shannon and Simpson are computed on BBS count-index proportions. They were not part of the pre-specified H1 support rule.",
+  "ols_adjusted": {
+    "n": 99,
+    "ok": true,
+    "r2": 0.3013899788355261,
+    "adj_r2": 0.26383030027829635,
+    "coef_const": 197.1917204037601,
+    "se_const": 37.10397908875956,
+    "ci95_low_const": 123.51057140985189,
+    "ci95_high_const": 270.8728693976683,
+    "p_const": 7.296064634081721e-07,
+    "coef_forest2000_pct_of_land": 0.3575871446335717,
+    "se_forest2000_pct_of_land": 0.09083358793297172,
+    "ci95_low_forest2000_pct_of_land": 0.17720964091273564,
+    "ci95_high_forest2000_pct_of_land": 0.5379646483544078,
+    "p_forest2000_pct_of_land": 0.00015935780037299618,
+    "coef_late_jun_temp_c": -0.47836644962424146,
+    "se_late_jun_temp_c": 0.3908991612055701,
+    "ci95_low_late_jun_temp_c": -1.254614713172523,
+    "ci95_high_late_jun_temp_c": 0.2978818139240399,
+    "p_late_jun_temp_c": 0.22413449836594648,
+    "coef_pop_density_2024": -0.012623303382756156,
+    "se_pop_density_2024": 0.008752454591392386,
+    "ci95_low_pop_density_2024": -0.030003943590322584,
+    "ci95_high_pop_density_2024": 0.004757336824810273,
+    "p_pop_density_2024": 0.15258876583118286,
+    "coef_road_km_per_km2": 1.8425727868144977,
+    "se_road_km_per_km2": 5.578425448947546,
+    "ci95_low_road_km_per_km2": -9.23507459089845,
+    "ci95_high_road_km_per_km2": 12.920220164527446,
+    "p_road_km_per_km2": 0.7419136661585489,
+    "coef_Latitude": -3.691694644978626,
+    "se_Latitude": 0.8721926761112452,
+    "ci95_low_Latitude": -5.423696443659475,
+    "ci95_high_Latitude": -1.959692846297777,
+    "p_Latitude": 5.414675861197105e-05
+  },
+  "controls_used": [
+    "late_jun_temp_c",
+    "pop_density_2024",
+    "road_km_per_km2",
+    "Latitude"
+  ],
+  "controls_reason": {
+    "late_jun_temp_c": "Climate can shift community composition independently of land cover.",
+    "pop_density_2024": "Human density is associated with both forest amount and bird communities.",
+    "road_km_per_km2": "BBS is roadside; major-road density indexes both access and habitat alteration.",
+    "Latitude": "Northern New England is more forested and has a different breeding avifauna."
+  }
+}

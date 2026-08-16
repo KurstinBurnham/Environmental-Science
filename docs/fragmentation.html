@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fragmentation — Forest Loss & Bird Resilience</title>
+  <meta name="description" content="Independent New England analysis of forest change and breeding birds. Public data only. Associations reported; causation and evolutionary adaptation are not claimed.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header>
+  <div class="bar">
+    <a class="brand" href="index.html">Forest Loss <span>&amp; Bird Resilience</span></a>
+    <input type="checkbox" id="nav-toggle">
+    <label class="nav-btn" for="nav-toggle">Menu</label>
+    <nav><a href="index.html">Overview</a>
+      <a href="question.html">Question</a>
+      <a href="forest.html">Forest</a>
+      <a href="birds.html">Birds</a>
+      <a href="species.html">Species</a>
+      <a href="conservation.html">Conservation</a>
+      <a href="methods.html">Methods</a>
+      <a href="about.html">About</a></nav>
+  </div>
+</header>
+<main id="content">
+<p class="kicker">Part IX</p>
+<h1>Does configuration matter after forest amount?</h1>
+
+<p class="lede">Two landscapes can share a forest percentage and differ in patch size and edge. Fragmentation metrics were computed on remaining forest after 90 m aggregation.</p>
+<figure class="plot"><img src="data/05_fragmentation_edge_map.png" alt="Edge density map"><figcaption>Edge density of remaining forest (m / ha). Northern interior forest is less edged than southern mosaics — and also has more forest, which is the confound.</figcaption></figure>
+<figure class="plot"><img src="data/11_edge_vs_specialists.png" alt="Edge versus specialist richness"><figcaption>Unadjusted specialist–edge plot. The test that matters is the model that already includes forest percent.</figcaption></figure>
+<h2>H4 outcome</h2>
+<ul class="plain">
+<li>Edge density vs forest amount: ρ = −0.31 (the confound is present).</li>
+<li>All-bird richness ~ forest% + edge: edge CI −0.32 to −0.08. <strong>Supported for total richness.</strong></li>
+<li>Specialist richness ~ forest% + edge: edge CI includes 0. <strong>Not supported for specialists.</strong></li>
+<li>Mean patch size after forest%: CI includes 0.</li>
+</ul>
+<p>Connectivity as a resistance/circuit model was not fit. Patch counts on a 90 m grid already generalize small gaps.</p>
+
+<div class="pager"><a href="evolution.html"><span class="dir">Previous</span>Evolution</a><a href="conservation.html" style="margin-left:auto;text-align:right"><span class="dir">Next</span>Conservation</a></div>
+</main>
+<footer>
+  <div class="wrap">
+    <strong>Kurstin Burnham</strong> · Independent environmental-science portfolio · Public data only
+    <div class="links">
+      <a href="index.html">Overview</a>
+      <a href="winners.html">Ranks</a>
+      <a href="traits.html">Traits</a>
+      <a href="evolution.html">Evolution</a>
+      <a href="fragmentation.html">Fragmentation</a>
+      <a href="limitations.html">Limitations</a>
+      <a href="data.html">Data</a>
+      <a href="figures.html">All figures</a>
+      <a href="https://github.com/KurstinBurnham/Environmental-Science">GitHub</a>
+    </div>
+    <p>BBS counts are a roadside index, not abundance. Hansen loss includes harvest. Remaining forest is year-2000 forest minus later loss — not a 2024 canopy map.</p>
+  </div>
+</footer>
+</body>
+</html>
