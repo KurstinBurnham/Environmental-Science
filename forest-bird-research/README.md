@@ -57,11 +57,15 @@ forest-bird-research/
 
 ## Website
 
-Open `website/index.html` in a browser, or serve the folder:
+The public portfolio is generated into `website/` and copied to the repository `docs/` folder for GitHub Pages.
+
+Open locally:
 
 ```bash
 python3 -m http.server --directory website 8000
 ```
+
+Or open `../docs/index.html` from the repo root.
 
 ## Author
 

@@ -5,28 +5,44 @@ from __future__ import annotations
 
 import csv
 import html as htmlmod
+import json
+import shutil
 from pathlib import Path
 
 WEB = Path(__file__).resolve().parents[1] / "website"
+DOCS = Path(__file__).resolve().parents[2] / "docs"
 PHOTO_LOG = Path(__file__).resolve().parents[1] / "data" / "metadata" / "photo_licenses.csv"
 PHOTO_DIR = WEB / "data" / "species_photos"
+GITHUB = "https://github.com/KurstinBurnham/Environmental-Science"
 
-NAV = """
-      <a href="index.html">Home</a>
-      <a href="question.html">Question</a>
-      <a href="forest.html">Forest</a>
-      <a href="birds.html">Birds</a>
-      <a href="winners.html">Winners &amp; losers</a>
-      <a href="traits.html">Traits</a>
-      <a href="evolution.html">Evolution</a>
-      <a href="fragmentation.html">Fragmentation</a>
-      <a href="conservation.html">Conservation</a>
-      <a href="species.html">Species</a>
-      <a href="methods.html">Methods</a>
-      <a href="limitations.html">Limitations</a>
-      <a href="data.html">Data</a>
-      <a href="about.html">About</a>
-"""
+NAV_ITEMS = [
+    ("index.html", "Overview"),
+    ("question.html", "Question"),
+    ("forest.html", "Forest"),
+    ("birds.html", "Birds"),
+    ("species.html", "Species"),
+    ("conservation.html", "Conservation"),
+    ("methods.html", "Methods"),
+    ("about.html", "About"),
+]
+
+STORY = [
+    ("index.html", "Overview"),
+    ("question.html", "The question"),
+    ("forest.html", "Forest change"),
+    ("birds.html", "Bird response"),
+    ("winners.html", "Species ranks"),
+    ("species.html", "Profiles"),
+    ("traits.html", "Traits"),
+    ("evolution.html", "Evolution"),
+    ("fragmentation.html", "Fragmentation"),
+    ("conservation.html", "Conservation"),
+    ("methods.html", "Methods"),
+    ("limitations.html", "Limitations"),
+    ("data.html", "Data"),
+    ("figures.html", "Figures"),
+    ("about.html", "About"),
+]
 
 HEAD = """<!DOCTYPE html>
 <html lang="en">
@@ -34,35 +50,83 @@ HEAD = """<!DOCTYPE html>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{title}</title>
+  <meta name="description" content="Independent New England analysis of forest change and breeding birds. Public data only. Associations reported; causation and evolutionary adaptation are not claimed.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:wght@500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+<a class="skip" href="#content">Skip to content</a>
 <header>
-  <div class="wrap">
-    <div class="brand">Forest Loss <span>&amp; Bird Resilience</span></div>
+  <div class="bar">
+    <a class="brand" href="index.html">Forest Loss <span>&amp; Bird Resilience</span></a>
+    <input type="checkbox" id="nav-toggle">
+    <label class="nav-btn" for="nav-toggle">Menu</label>
     <nav>{nav}</nav>
   </div>
 </header>
-<main>
-<p class="kicker">{kicker}</p>
+<main id="content">
+"""
+
+HEAD_TITLE = """<p class="kicker">{kicker}</p>
 <h1>{h1}</h1>
 """
 
 FOOT = """
+{pager}
 </main>
-<footer><div class="wrap">Kurstin Burnham · Independent portfolio project · Public data only</div></footer>
+<footer>
+  <div class="wrap">
+    <strong>Kurstin Burnham</strong> · Independent environmental-science portfolio · Public data only
+    <div class="links">
+      <a href="index.html">Overview</a>
+      <a href="winners.html">Ranks</a>
+      <a href="traits.html">Traits</a>
+      <a href="evolution.html">Evolution</a>
+      <a href="fragmentation.html">Fragmentation</a>
+      <a href="limitations.html">Limitations</a>
+      <a href="data.html">Data</a>
+      <a href="figures.html">All figures</a>
+      <a href="{github}">GitHub</a>
+    </div>
+    <p>BBS counts are a roadside index, not abundance. Hansen loss includes harvest. Remaining forest is year-2000 forest minus later loss — not a 2024 canopy map.</p>
+  </div>
+</footer>
 </body>
 </html>
 """
 
 
-def page(name, title, kicker, h1, body, current=None):
-    nav = NAV
-    if current:
-        nav = nav.replace(f'href="{current}"', f'href="{current}" aria-current="page"')
-    html = HEAD.format(title=title, nav=nav, kicker=kicker, h1=h1) + body + FOOT
+def nav_html(current: str | None) -> str:
+    bits = []
+    for href, label in NAV_ITEMS:
+        cur = ' aria-current="page"' if href == current else ""
+        bits.append(f'<a href="{href}"{cur}>{label}</a>')
+    return "\n      ".join(bits)
+
+
+def pager_html(current: str | None) -> str:
+    names = [p[0] for p in STORY]
+    if current not in names:
+        return ""
+    i = names.index(current)
+    prev_link = next_link = ""
+    if i > 0:
+        href, label = STORY[i - 1]
+        prev_link = f'<a href="{href}"><span class="dir">Previous</span>{label}</a>'
+    if i < len(names) - 1:
+        href, label = STORY[i + 1]
+        next_link = f'<a href="{href}" style="margin-left:auto;text-align:right"><span class="dir">Next</span>{label}</a>'
+    return f'<div class="pager">{prev_link}{next_link}</div>'
+
+
+def page(name, title, kicker, h1, body, current=None, include_title=True):
+    current = current or name
+    html = HEAD.format(title=title, nav=nav_html(current))
+    if include_title:
+        html += HEAD_TITLE.format(kicker=kicker, h1=h1)
+    html += body + FOOT.format(pager=pager_html(current), github=GITHUB)
     (WEB / name).write_text(html, encoding="utf-8")
     print("wrote", name)
 
@@ -167,6 +231,7 @@ page(
 <h2>H3. Loss vs change over time — not supported</h2>
 <figure class="plot"><img src="data/10_loss_vs_specialist_change.png" alt="Loss versus specialist change"><figcaption>Specialist count-index change vs 2001–2024 loss: ρ = 0.03, p = 0.74. All-bird richness change is also null. A spatial habitat pattern is not a detected 24-year loss response.</figcaption></figure>
 <div class="callout">BBS numbers on this page are observed counts. They are not populations, densities, or occupancy probabilities.</div>
+<p>Species ranks and case studies continue on <a href="winners.html">winners and losers</a> and <a href="species.html">species profiles</a>.</p>
 """,
     "birds.html",
 )
@@ -378,10 +443,12 @@ page(
     "About — Forest Loss & Bird Resilience",
     "About",
     "Who this is for, and who I am",
-    """
+    f"""
+<p class="lede">This site is a transfer-application research portfolio. It is meant to be read, not to impersonate a lab or a government product.</p>
 <p>I am Kurstin Burnham. I am transitioning into environmental science after five years working as a teacher and teaching assistant. My earlier training is in education and information systems. I do not have a professional ecology job history, and this site does not pretend otherwise.</p>
 <p>I built this project to show that I can ask a bounded question, use official public data, write a reproducible pipeline, and accept a null result. The specialist-versus-all-bird contrast is the finding I would talk about first. The unsupported loss-versus-change test is the finding I would talk about second.</p>
-<p>Contact via the GitHub repository for this site.</p>
+<p>Short texts for applications are in the repository: <span class="mono">results/application_texts.md</span>.</p>
+<p><a href="{GITHUB}">GitHub repository</a> · <a href="data.html">How to reproduce</a> · <a href="methods.html">AI disclosure</a></p>
 """,
     "about.html",
 )
@@ -414,32 +481,120 @@ page(
 
 page(
     "index.html",
-    "Forest Loss & Bird Resilience — New England",
-    "Independent environmental science research · New England · 2000–2024",
-    "How does forest loss relate to breeding-bird communities?",
-    """
-<p class="lede">A real-data analysis of Hansen satellite tree cover and the USGS Breeding Bird Survey. Associations are reported. Causation and evolutionary adaptation are not claimed.</p>
-<div class="cards" style="grid-template-columns:1fr 1fr">
-  <div class="card"><strong>10.3%</strong><span>of year-2000 forest showed gross tree-cover loss by 2024 (includes harvest)</span></div>
-  <div class="card"><strong>0.69</strong><span>Spearman ρ: forest cover vs forest-specialist richness</span></div>
-  <div class="card"><strong>0.09</strong><span>ρ for all-bird richness — H1 not supported</span></div>
-  <div class="card"><strong>n.s.</strong><span>No detected link between local loss and 24-year community change</span></div>
+    "Forest Loss & Bird Resilience — Kurstin Burnham",
+    "",
+    "",
+    f"""
+<div class="hero">
+  <div>
+    <p class="kicker">Independent environmental-science portfolio · New England · 2000–2024</p>
+    <h1>How does forest loss relate to breeding-bird communities?</h1>
+    <p class="who">Kurstin Burnham · transfer applicant · five years as a teacher / TA · education and information systems background, not a professional ecology job history.</p>
+    <p class="lede">A real-data study of Hansen satellite tree cover and the USGS Breeding Bird Survey. Associations are reported. Causation and evolutionary adaptation are not claimed.</p>
+    <div class="actions">
+      <a class="btn primary" href="question.html">Start the story</a>
+      <a class="btn ghost" href="figures.html">All figures</a>
+      <a class="btn ghost" href="{GITHUB}">Code on GitHub</a>
+    </div>
+  </div>
+  <figure class="plot" style="margin:0">
+    <img src="data/08_forest_vs_specialists.png" alt="Forest cover versus forest-specialist bird richness">
+    <figcaption>The result I would talk about first: forest-specialist richness tracks forest amount. All-bird richness does not.</figcaption>
+  </figure>
 </div>
-<figure class="plot">
-  <img src="data/08_forest_vs_specialists.png" alt="Scatterplot of forest cover versus forest-specialist bird richness">
-  <figcaption>Hero result: forest-specialist richness rises with forest amount. All-bird richness does not show a clear rank correlation. USGS BBS 2011–2024 (no 2020) × Hansen GFC v1.12 in a 20 km start-point buffer.</figcaption>
-</figure>
-<h2>What this project found</h2>
-<ul class="plain">
-  <li>New England is still heavily tree-covered. Mapped 2001–2024 loss is concentrated in northern industrial forest; the dominant 1 km driver class is logging.</li>
-  <li>Total observed bird richness is a weak indicator of forest amount here. Forest-specialist richness is a strong one.</li>
-  <li>Routes with more recent tree-cover loss did not show larger declines in richness or specialist counts in this window.</li>
-  <li>A single “Forest Resilience Index” was considered and not used — it would have mixed the outcome with the explanation.</li>
-</ul>
+
+<div class="cards">
+  <div class="card"><span class="status no">H1 not supported</span><strong>0.09</strong><span>All-bird richness vs forest cover (Spearman ρ)</span></div>
+  <div class="card"><span class="status yes">H2 supported</span><strong>0.69</strong><span>Forest-specialist richness vs forest cover</span></div>
+  <div class="card"><span class="status no">H3 not supported</span><strong>n.s.</strong><span>Local 2001–2024 loss vs community change</span></div>
+  <div class="card"><span class="status mix">Mapped loss</span><strong>10.3%</strong><span>of year-2000 forest; includes harvest</span></div>
+</div>
+
+<h2>Walk through the project</h2>
+<p class="lede">Seven short chapters. Read them in order, or jump to the maps.</p>
+<div class="chapters">
+  <a class="chapter" href="question.html">
+    <div class="pad"><div class="n">01</div><h3>The question</h3><p>Why New England, why BBS, and the hypotheses written before results.</p></div>
+  </a>
+  <a class="chapter" href="forest.html">
+    <img src="data/04_forest_loss_map.png" alt="">
+    <div class="pad"><div class="n">02</div><h3>Forest change</h3><p>Where tree cover was lost, and that logging—not wildfire—is the mapped driver.</p></div>
+  </a>
+  <a class="chapter" href="birds.html">
+    <img src="data/08_forest_vs_specialists.png" alt="">
+    <div class="pad"><div class="n">03</div><h3>Bird response</h3><p>Specialists track forest. Total richness does not. Loss vs change is null.</p></div>
+  </a>
+  <a class="chapter" href="species.html">
+    <img src="data/species_photos/winter_wren.jpg" alt="">
+    <div class="pad"><div class="n">04</div><h3>Species</h3><p>Winter Wren and Hermit Thrush vs Cardinal, Catbird, and Mourning Dove.</p></div>
+  </a>
+  <a class="chapter" href="fragmentation.html">
+    <img src="data/05_fragmentation_edge_map.png" alt="">
+    <div class="pad"><div class="n">05</div><h3>Fragmentation</h3><p>Edge density after forest amount: mixed, and the area confound is real.</p></div>
+  </a>
+  <a class="chapter" href="conservation.html">
+    <img src="data/15_priority_map.png" alt="">
+    <div class="pad"><div class="n">06</div><h3>Conservation</h3><p>A project score only. Not BioMap, not PIF, not a government list.</p></div>
+  </a>
+</div>
+
+<h2>Hypothesis scorecard</h2>
+<table class="hyp-table">
+<tr><th>Test</th><th>Prediction</th><th>Result</th></tr>
+<tr><td>H1</td><td>More forest, higher all-bird richness</td><td>Not supported (ρ = 0.09, p = 0.29)</td></tr>
+<tr><td>H2</td><td>Steeper slope for forest specialists</td><td>Supported (ρ = 0.69 vs −0.20)</td></tr>
+<tr><td>H3</td><td>More loss, more negative specialist change</td><td>Not supported (ρ ≈ 0)</td></tr>
+<tr><td>H4</td><td>Edge or small patches after forest amount</td><td>Mixed: edge for all birds; not for specialists</td></tr>
+<tr><td>H5</td><td>Specialist species have higher forest ρ</td><td>Supported (Mann–Whitney p = 1.5×10⁻⁵)</td></tr>
+<tr><td>H6</td><td>Traits relate to forest ρ</td><td>Exploratory only (R² = 0.18, no phylogeny)</td></tr>
+</table>
+
 <div class="callout">
-  <strong>How to read the numbers.</strong> BBS values are a roadside count index, not abundance. Hansen “loss” is stand-replacement tree-cover loss, including timber harvest. Remaining forest is year-2000 forest minus later loss — not a 2024 canopy map.
+  <strong>How to read this site.</strong> BBS values are a roadside count index, not abundance. Hansen “loss” is stand-replacement tree-cover loss, including timber harvest. Remaining forest is year-2000 forest minus later loss — not a 2024 canopy map. A composite Forest Resilience Index was considered and not used.
 </div>
-<p><a href="question.html">Start with the research question →</a></p>
+<p><a href="about.html">About the author</a> · <a href="methods.html">Methods and AI disclosure</a> · <a href="limitations.html">Limitations</a></p>
 """,
     "index.html",
+    include_title=False,
 )
+
+
+def figures_page() -> None:
+    captions = {}
+    cap_path = WEB / "data" / "captions.json"
+    if cap_path.exists():
+        captions = json.loads(cap_path.read_text(encoding="utf-8"))
+    cards = []
+    for name, caption in captions.items():
+        img = WEB / "data" / f"{name}.png"
+        if not img.exists():
+            continue
+        cards.append(
+            f'<a class="chapter" href="data/{name}.png">'
+            f'<img src="data/{name}.png" alt="">'
+            f'<div class="pad"><div class="n">{name.split("_")[0]}</div>'
+            f"<h3>{name.replace('_', ' ')}</h3>"
+            f"<p>{htmlmod.escape(caption)}</p></div></a>"
+        )
+    page(
+        "figures.html",
+        "Figures — Forest Loss & Bird Resilience",
+        "Gallery",
+        "All maps and charts from this analysis",
+        "<p class='lede'>Core figures 01–15 plus supplements 16–22. Click a thumbnail for the full PNG. Captions are also in <span class='mono'>figures/captions.json</span>.</p>"
+        f"<div class='gallery'>{''.join(cards)}</div>",
+        "figures.html",
+    )
+
+
+def publish_docs() -> None:
+    """Copy the static site to /docs for GitHub Pages."""
+    if DOCS.exists():
+        shutil.rmtree(DOCS)
+    shutil.copytree(WEB, DOCS, ignore=shutil.ignore_patterns(".DS_Store"))
+    (DOCS / ".nojekyll").write_text("", encoding="utf-8")
+    print("published", DOCS)
+
+
+figures_page()
+publish_docs()

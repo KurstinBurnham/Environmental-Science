@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Forest Loss & Bird Resilience — Kurstin Burnham</title>
+  <meta name="description" content="Independent New England analysis of forest change and breeding birds. Public data only. Associations reported; causation and evolutionary adaptation are not claimed.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header>
+  <div class="bar">
+    <a class="brand" href="index.html">Forest Loss <span>&amp; Bird Resilience</span></a>
+    <input type="checkbox" id="nav-toggle">
+    <label class="nav-btn" for="nav-toggle">Menu</label>
+    <nav><a href="index.html" aria-current="page">Overview</a>
+      <a href="question.html">Question</a>
+      <a href="forest.html">Forest</a>
+      <a href="birds.html">Birds</a>
+      <a href="species.html">Species</a>
+      <a href="conservation.html">Conservation</a>
+      <a href="methods.html">Methods</a>
+      <a href="about.html">About</a></nav>
+  </div>
+</header>
+<main id="content">
+
+<div class="hero">
+  <div>
+    <p class="kicker">Independent environmental-science portfolio · New England · 2000–2024</p>
+    <h1>How does forest loss relate to breeding-bird communities?</h1>
+    <p class="who">Kurstin Burnham · transfer applicant · five years as a teacher / TA · education and information systems background, not a professional ecology job history.</p>
+    <p class="lede">A real-data study of Hansen satellite tree cover and the USGS Breeding Bird Survey. Associations are reported. Causation and evolutionary adaptation are not claimed.</p>
+    <div class="actions">
+      <a class="btn primary" href="question.html">Start the story</a>
+      <a class="btn ghost" href="figures.html">All figures</a>
+      <a class="btn ghost" href="https://github.com/KurstinBurnham/Environmental-Science">Code on GitHub</a>
+    </div>
+  </div>
+  <figure class="plot" style="margin:0">
+    <img src="data/08_forest_vs_specialists.png" alt="Forest cover versus forest-specialist bird richness">
+    <figcaption>The result I would talk about first: forest-specialist richness tracks forest amount. All-bird richness does not.</figcaption>
+  </figure>
+</div>
+
+<div class="cards">
+  <div class="card"><span class="status no">H1 not supported</span><strong>0.09</strong><span>All-bird richness vs forest cover (Spearman ρ)</span></div>
+  <div class="card"><span class="status yes">H2 supported</span><strong>0.69</strong><span>Forest-specialist richness vs forest cover</span></div>
+  <div class="card"><span class="status no">H3 not supported</span><strong>n.s.</strong><span>Local 2001–2024 loss vs community change</span></div>
+  <div class="card"><span class="status mix">Mapped loss</span><strong>10.3%</strong><span>of year-2000 forest; includes harvest</span></div>
+</div>
+
+<h2>Walk through the project</h2>
+<p class="lede">Seven short chapters. Read them in order, or jump to the maps.</p>
+<div class="chapters">
+  <a class="chapter" href="question.html">
+    <div class="pad"><div class="n">01</div><h3>The question</h3><p>Why New England, why BBS, and the hypotheses written before results.</p></div>
+  </a>
+  <a class="chapter" href="forest.html">
+    <img src="data/04_forest_loss_map.png" alt="">
+    <div class="pad"><div class="n">02</div><h3>Forest change</h3><p>Where tree cover was lost, and that logging—not wildfire—is the mapped driver.</p></div>
+  </a>
+  <a class="chapter" href="birds.html">
+    <img src="data/08_forest_vs_specialists.png" alt="">
+    <div class="pad"><div class="n">03</div><h3>Bird response</h3><p>Specialists track forest. Total richness does not. Loss vs change is null.</p></div>
+  </a>
+  <a class="chapter" href="species.html">
+    <img src="data/species_photos/winter_wren.jpg" alt="">
+    <div class="pad"><div class="n">04</div><h3>Species</h3><p>Winter Wren and Hermit Thrush vs Cardinal, Catbird, and Mourning Dove.</p></div>
+  </a>
+  <a class="chapter" href="fragmentation.html">
+    <img src="data/05_fragmentation_edge_map.png" alt="">
+    <div class="pad"><div class="n">05</div><h3>Fragmentation</h3><p>Edge density after forest amount: mixed, and the area confound is real.</p></div>
+  </a>
+  <a class="chapter" href="conservation.html">
+    <img src="data/15_priority_map.png" alt="">
+    <div class="pad"><div class="n">06</div><h3>Conservation</h3><p>A project score only. Not BioMap, not PIF, not a government list.</p></div>
+  </a>
+</div>
+
+<h2>Hypothesis scorecard</h2>
+<table class="hyp-table">
+<tr><th>Test</th><th>Prediction</th><th>Result</th></tr>
+<tr><td>H1</td><td>More forest, higher all-bird richness</td><td>Not supported (ρ = 0.09, p = 0.29)</td></tr>
+<tr><td>H2</td><td>Steeper slope for forest specialists</td><td>Supported (ρ = 0.69 vs −0.20)</td></tr>
+<tr><td>H3</td><td>More loss, more negative specialist change</td><td>Not supported (ρ ≈ 0)</td></tr>
+<tr><td>H4</td><td>Edge or small patches after forest amount</td><td>Mixed: edge for all birds; not for specialists</td></tr>
+<tr><td>H5</td><td>Specialist species have higher forest ρ</td><td>Supported (Mann–Whitney p = 1.5×10⁻⁵)</td></tr>
+<tr><td>H6</td><td>Traits relate to forest ρ</td><td>Exploratory only (R² = 0.18, no phylogeny)</td></tr>
+</table>
+
+<div class="callout">
+  <strong>How to read this site.</strong> BBS values are a roadside count index, not abundance. Hansen “loss” is stand-replacement tree-cover loss, including timber harvest. Remaining forest is year-2000 forest minus later loss — not a 2024 canopy map. A composite Forest Resilience Index was considered and not used.
+</div>
+<p><a href="about.html">About the author</a> · <a href="methods.html">Methods and AI disclosure</a> · <a href="limitations.html">Limitations</a></p>
+
+<div class="pager"><a href="question.html" style="margin-left:auto;text-align:right"><span class="dir">Next</span>The question</a></div>
+</main>
+<footer>
+  <div class="wrap">
+    <strong>Kurstin Burnham</strong> · Independent environmental-science portfolio · Public data only
+    <div class="links">
+      <a href="index.html">Overview</a>
+      <a href="winners.html">Ranks</a>
+      <a href="traits.html">Traits</a>
+      <a href="evolution.html">Evolution</a>
+      <a href="fragmentation.html">Fragmentation</a>
+      <a href="limitations.html">Limitations</a>
+      <a href="data.html">Data</a>
+      <a href="figures.html">All figures</a>
+      <a href="https://github.com/KurstinBurnham/Environmental-Science">GitHub</a>
+    </div>
+    <p>BBS counts are a roadside index, not abundance. Hansen loss includes harvest. Remaining forest is year-2000 forest minus later loss — not a 2024 canopy map.</p>
+  </div>
+</footer>
+</body>
+</html>
