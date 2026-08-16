@@ -44,7 +44,7 @@ eBird was evaluated and **not used**. The Basic Dataset requires a request and i
 
 - **Correlation is not causation.** We do not claim that forest loss caused a change in any species.
 - **H3 was not supported.** Routes with more 2001–2024 tree-cover loss did not show larger changes in richness or specialist counts. That null is as important as the spatial specialist result.
-- **Resilience is not evolution.** Occurrence in low-forest landscapes can reflect range limits, climate, suburban food, or habitat flexibility. Demonstrating adaptation would require heritable change, a defined selection differential, and time. These data cannot do that.
+- **Shannon and Simpson** were computed on count-index proportions and plotted as descriptive extras. They were not part of the pre-specified H1 support rule.
 - The conservation map is a **project-derived score**, not a MassWildlife, PIF, or NABCI priority set.
 
 ## Missing data (documented, not hidden)

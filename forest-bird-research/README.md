@@ -47,6 +47,7 @@ forest-bird-research/
 ├── data/raw/          # official downloads
 ├── data/processed/    # derived tables
 ├── data/metadata/     # download log, data dictionary
+├── analysis/notebooks/  # walk-through of saved result tables
 ├── src/               # reproducible pipeline
 ├── figures/           # publication-style charts
 ├── maps/              # cartographic outputs

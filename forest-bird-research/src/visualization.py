@@ -7,11 +7,11 @@ import json
 from pathlib import Path
 
 import matplotlib.pyplot as plt
-import matplotlib.ticker as mticker
 import numpy as np
 import pandas as pd
+from scipy import stats
 
-from paths import FIGURES, MAPS, PROCESSED, RESULTS, WEBSITE_DATA, ensure_dirs
+from paths import FIGURES, MAPS, NE_NAMES, PROCESSED, RESULTS, WEBSITE_DATA, ensure_dirs
 
 INK = "#1c1917"
 SLATE = "#334155"
@@ -346,6 +346,248 @@ def fig_priority_map():
     CAPTIONS["15_priority_map"] = "Project-derived county priority score. Not official."
 
 
+def _ne_counties():
+    import geopandas as gpd
+    from paths import RAW
+
+    counties = gpd.read_file(RAW / "census" / "boundaries" / "county" / "cb_2024_us_county_500k.shp")
+    counties = counties[counties["STATEFP"].isin(["09", "23", "25", "33", "44", "50"])].to_crs("EPSG:5070")
+    return counties
+
+
+def fig_specialist_map():
+    import geopandas as gpd
+
+    routes = pd.read_csv(PROCESSED / "route_analysis_table.csv")
+    guild = pd.read_csv(PROCESSED / "route_guild_richness.csv")
+    routes = routes.merge(guild, on="route_id")
+    routes = routes.dropna(subset=["specialist_richness", "Longitude", "Latitude", "late_n_years"])
+    routes = routes[routes["late_n_years"] >= 2]
+    counties = _ne_counties()
+    g = gpd.GeoDataFrame(
+        routes, geometry=gpd.points_from_xy(routes.Longitude, routes.Latitude), crs="EPSG:4326"
+    ).to_crs("EPSG:5070")
+    fig, ax = plt.subplots(figsize=(7.2, 8.0))
+    counties.plot(ax=ax, color="#e7e5e4", edgecolor="white", linewidth=0.4)
+    g.plot(
+        ax=ax,
+        column="specialist_richness",
+        cmap="YlGn",
+        markersize=28,
+        legend=True,
+        legend_kwds={"label": "Mean forest-specialist species / route-year", "shrink": 0.6},
+    )
+    ax.set_axis_off()
+    ax.set_title("Forest-specialist richness, 2011–2024 (no 2020)")
+    fig.text(
+        0.08,
+        0.04,
+        "AVONET Habitat=Forest and Habitat.Density=1. Points are BBS route starts, not route paths. "
+        "Source: USGS BBS 2025 release × Hansen GFC v1.12.",
+        fontsize=8,
+        color=GREY,
+    )
+    fig.savefig(FIGURES / "16_specialist_richness_map.png", bbox_inches="tight", facecolor="white")
+    fig.savefig(MAPS / "16_specialist_richness_map.png", bbox_inches="tight", facecolor="white")
+    fig.savefig(WEBSITE_DATA / "16_specialist_richness_map.png", bbox_inches="tight", facecolor="white")
+    plt.close(fig)
+    CAPTIONS["16_specialist_richness_map"] = "Late-period forest-specialist richness at BBS route starts."
+    print("wrote map 16_specialist_richness_map")
+
+
+def fig_quartile_box():
+    r = pd.read_csv(PROCESSED / "route_analysis_table.csv")
+    g = pd.read_csv(PROCESSED / "route_guild_richness.csv")
+    m = r.merge(g, on="route_id")
+    m = m.dropna(subset=["late_richness", "specialist_richness", "forest2000_pct_of_land", "late_n_years"])
+    m = m[m["late_n_years"] >= 2]
+    m["forest_q"] = pd.qcut(
+        m["forest2000_pct_of_land"],
+        4,
+        labels=["Q1\nlowest forest", "Q2", "Q3", "Q4\nhighest forest"],
+    )
+    fig, axes = plt.subplots(1, 2, figsize=(9.6, 4.8), sharex=True)
+    for ax, col, title, ylab in (
+        (axes[0], "late_richness", "All native species", "Mean observed species / route-year"),
+        (axes[1], "specialist_richness", "Forest specialists", "Mean specialist species / route-year"),
+    ):
+        data, labels = [], []
+        for lab, grp in m.groupby("forest_q", observed=True):
+            data.append(grp[col].dropna().values)
+            labels.append(f"{lab}\n(n={len(grp)})")
+        ax.boxplot(data, tick_labels=labels, patch_artist=True, boxprops=dict(facecolor="#e7e5e4"), medianprops=dict(color=RUST, lw=2))
+        ax.set_title(title)
+        ax.set_ylabel(ylab)
+    fig.suptitle("Observed richness by year-2000 forest-cover quartile", y=1.02)
+    fig.text(
+        0.06,
+        -0.04,
+        "Quartiles of Hansen forest % in a 20 km start-point buffer. Boxes are descriptive; H1/H2 tests are the Spearman/OLS results.",
+        fontsize=8,
+        color=GREY,
+    )
+    plt.tight_layout()
+    _save(fig, "17_richness_by_forest_quartile", "All-bird and specialist richness by forest-cover quartile.")
+
+
+def fig_shannon():
+    r = pd.read_csv(PROCESSED / "route_analysis_table.csv")
+    d = r.dropna(subset=["late_shannon", "forest2000_pct_of_land", "late_n_years"])
+    d = d[d["late_n_years"] >= 2]
+    rho, p = stats.spearmanr(d["late_shannon"], d["forest2000_pct_of_land"])
+    fig, ax = plt.subplots(figsize=(6.6, 5.2))
+    ax.scatter(d["forest2000_pct_of_land"], d["late_shannon"], s=28, c=TEAL, alpha=0.75, edgecolor="none")
+    coef = np.polyfit(d["forest2000_pct_of_land"], d["late_shannon"], 1)
+    xs = np.linspace(d["forest2000_pct_of_land"].min(), d["forest2000_pct_of_land"].max(), 50)
+    ax.plot(xs, np.polyval(coef, xs), color=RUST, lw=1.6)
+    ax.set_xlabel("Year-2000 forest (% of land, ≥30% canopy)")
+    ax.set_ylabel("Mean Shannon H′ (count-index proportions)")
+    ax.set_title("Forest cover vs Shannon diversity (exploratory)")
+    ax.text(
+        0,
+        -0.22,
+        f"Spearman ρ = {rho:.2f}, p = {p:.3f}, n = {len(d)}. Shannon was not part of the H1 support rule. "
+        "Computed on BBS count proportions, not true abundances.",
+        transform=ax.transAxes,
+        fontsize=8,
+        color=GREY,
+    )
+    _save(
+        fig,
+        "18_shannon_vs_forest",
+        "Exploratory Shannon H′ vs forest cover. Not a pre-specified hypothesis test.",
+    )
+
+
+def fig_driver_map():
+    counties = _ne_counties()
+    stats = pd.read_csv(PROCESSED / "county_analysis_table.csv")
+    stats["GEOID"] = stats["geoid"].astype(str).str.zfill(5)
+    g = counties.merge(stats, left_on="GEOID", right_on="GEOID")
+    colors = {
+        "Logging": TEAL,
+        "Settlements and infrastructure": RUST,
+        "Permanent agriculture": OCHRE,
+    }
+    fig, ax = plt.subplots(figsize=(7.2, 8.0))
+    g.plot(ax=ax, color="#e7e5e4", edgecolor="white", linewidth=0.4)
+    for lab, col in colors.items():
+        sub = g[g["dominant_driver"] == lab]
+        if len(sub):
+            sub.plot(ax=ax, color=col, edgecolor="white", linewidth=0.3, label=lab)
+    ax.legend(frameon=False, loc="lower right", title="Zonal-mode driver")
+    ax.set_axis_off()
+    ax.set_title("Dominant mapped tree-cover-loss driver (WRI/DeepMind 1 km, 2001–2024)")
+    fig.text(
+        0.08,
+        0.03,
+        "County-equivalent zonal mode of the 1 km driver raster (v1.2). A 1 km class is not a timber-sale or parcel record. "
+        "Source: Sims et al. / WRI Zenodo 10.5281/zenodo.15366671.",
+        fontsize=8,
+        color=GREY,
+    )
+    fig.savefig(FIGURES / "19_dominant_driver_map.png", bbox_inches="tight", facecolor="white")
+    fig.savefig(MAPS / "19_dominant_driver_map.png", bbox_inches="tight", facecolor="white")
+    fig.savefig(WEBSITE_DATA / "19_dominant_driver_map.png", bbox_inches="tight", facecolor="white")
+    plt.close(fig)
+    CAPTIONS["19_dominant_driver_map"] = "Dominant WRI/DeepMind loss driver by county-equivalent zonal mode."
+    print("wrote map 19_dominant_driver_map")
+
+
+def fig_loss_vs_population():
+    c = pd.read_csv(PROCESSED / "county_analysis_table.csv")
+    d = c.dropna(subset=["loss_pct_of_forest2000", "pop_pct_change_2020_2024"])
+    rho, p = stats.spearmanr(d["loss_pct_of_forest2000"], d["pop_pct_change_2020_2024"])
+    colors = {
+        "Logging": TEAL,
+        "Settlements and infrastructure": RUST,
+        "Permanent agriculture": OCHRE,
+    }
+    fig, ax = plt.subplots(figsize=(6.8, 5.2))
+    for lab, col in colors.items():
+        sub = d[d["dominant_driver"] == lab]
+        ax.scatter(sub["pop_pct_change_2020_2024"], sub["loss_pct_of_forest2000"], s=32, c=col, label=lab, alpha=0.85)
+    ax.axvline(0, color=GREY, lw=0.8)
+    ax.set_xlabel("Population change 2020–2024 (%)")
+    ax.set_ylabel("Gross tree-cover loss 2001–2024 (% of 2000 forest)")
+    ax.set_title("Recent population change vs mapped tree-cover loss")
+    ax.legend(frameon=False, title="Dominant driver")
+    ax.text(
+        0,
+        -0.24,
+        f"Spearman ρ = {rho:.2f}, p = {p:.3f}, n = {len(d)}. Connecticut uses 2020–2024 because 2010 county-equivalents "
+        "are not comparable. Association only — not a causal attribution of loss.",
+        transform=ax.transAxes,
+        fontsize=8,
+        color=GREY,
+    )
+    _save(
+        fig,
+        "20_loss_vs_population_change",
+        "County tree-cover loss vs 2020–2024 population change. Exploratory confounder plot.",
+    )
+
+
+def fig_annual_loss_by_state():
+    c = pd.read_csv(PROCESSED / "county_analysis_table.csv")
+    year_cols = [col for col in c.columns if col.startswith("loss_pixels_20")]
+    long = c.melt(
+        id_vars=["statefp", "pixel_area_km2_approx"],
+        value_vars=year_cols,
+        var_name="col",
+        value_name="pixels",
+    )
+    long["year"] = long["col"].str.extract(r"(\d{4})").astype(int)
+    long["km2"] = long["pixels"] * long["pixel_area_km2_approx"]
+    long["state"] = long["statefp"].astype(str).str.zfill(2).map(NE_NAMES)
+    by = long.groupby(["state", "year"], as_index=False)["km2"].sum()
+    states = ["Maine", "New Hampshire", "Vermont", "Massachusetts", "Connecticut", "Rhode Island"]
+    fig, axes = plt.subplots(2, 3, figsize=(10.2, 6.0), sharex=True)
+    for ax, st in zip(axes.ravel(), states):
+        s = by[by["state"] == st]
+        ax.bar(s["year"], s["km2"], color=TEAL if st != "Maine" else RUST, width=0.85)
+        ax.set_title(st)
+        ax.set_ylabel("km²")
+    fig.suptitle("Approximate annual gross tree-cover loss by state, 2001–2024")
+    fig.text(
+        0.06,
+        0.01,
+        "Hansen GFC v1.12. Y-axis scales differ. Maine’s harvest-dominated loss is an order of magnitude larger than southern states. Not net deforestation.",
+        fontsize=8,
+        color=GREY,
+    )
+    plt.tight_layout(rect=[0, 0.05, 1, 0.96])
+    _save(fig, "21_annual_loss_by_state", "Annual gross tree-cover loss by New England state. Independent y-axis scales.")
+
+
+def fig_hotspot_map():
+    counties = _ne_counties()
+    stats = pd.read_csv(PROCESSED / "county_analysis_table.csv")
+    stats["GEOID"] = stats["geoid"].astype(str).str.zfill(5)
+    g = counties.merge(stats, left_on="GEOID", right_on="GEOID")
+    q80 = g["loss_pct_of_forest2000"].quantile(0.8)
+    g["hotspot"] = np.where(g["loss_pct_of_forest2000"] >= q80, "Upper quintile of loss %", "Other")
+    fig, ax = plt.subplots(figsize=(7.2, 8.0))
+    g[g["hotspot"] == "Other"].plot(ax=ax, color="#e7e5e4", edgecolor="white", linewidth=0.4)
+    g[g["hotspot"] != "Other"].plot(ax=ax, color=RUST, edgecolor="white", linewidth=0.4)
+    ax.set_axis_off()
+    ax.set_title("Upper quintile of gross tree-cover loss (% of year-2000 forest)")
+    fig.text(
+        0.08,
+        0.03,
+        f"Threshold: ≥ {q80:.1f}% of year-2000 forest lost, 2001–2024. These units are mostly northern industrial forest. "
+        "Source: Hansen GFC v1.12; Census 2024 county-equivalents.",
+        fontsize=8,
+        color=GREY,
+    )
+    fig.savefig(FIGURES / "22_loss_hotspot_quintile_map.png", bbox_inches="tight", facecolor="white")
+    fig.savefig(MAPS / "22_loss_hotspot_quintile_map.png", bbox_inches="tight", facecolor="white")
+    fig.savefig(WEBSITE_DATA / "22_loss_hotspot_quintile_map.png", bbox_inches="tight", facecolor="white")
+    plt.close(fig)
+    CAPTIONS["22_loss_hotspot_quintile_map"] = "Counties in the upper quintile of 2001–2024 loss as % of 2000 forest."
+    print("wrote map 22_loss_hotspot_quintile_map")
+
+
 def write_caption_file():
     (FIGURES / "captions.json").write_text(json.dumps(CAPTIONS, indent=2), encoding="utf-8")
     (WEBSITE_DATA / "captions.json").write_text(json.dumps(CAPTIONS, indent=2), encoding="utf-8")
@@ -363,6 +605,13 @@ def main() -> None:
     fig_guild_box()
     fig_traits()
     fig_priority_map()
+    fig_specialist_map()
+    fig_quartile_box()
+    fig_shannon()
+    fig_driver_map()
+    fig_loss_vs_population()
+    fig_annual_loss_by_state()
+    fig_hotspot_map()
     write_caption_file()
     print("figures done", len(CAPTIONS))
 

@@ -20,6 +20,8 @@ STEPS = [
     "bird_analysis.py",
     "fragmentation_analysis.py",
     "visualization.py",
+    "download_photos.py",
+    "build_website_pages.py",
 ]
 
 

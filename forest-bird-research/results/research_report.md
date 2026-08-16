@@ -100,6 +100,10 @@ The driver map and the geography of loss together say: **the largest area of rec
 
 The project-derived county score is highest in several Maine and New Hampshire units that combine high remaining forest, high mapped loss (often logging), and specialist richness where routes exist. It is **not** an official priority set and was not compared to BioMap in this run because those polygons were not downloaded.
 
+### 4.11 Descriptive extras (not hypotheses)
+
+Shannon H′ vs forest cover: Spearman ρ = 0.17, p = 0.043, n = 137. Simpson vs forest: ρ = 0.09, p = 0.31. These were not part of the H1 support rule. County 2020–2024 population change vs 2001–2024 loss: ρ = 0.30, p = 0.013, n = 68. That is a confounder plot, not a causal model of harvest or development.
+
 ## 5. Evolution vs resilience
 
 Resilience in this report means: a species still occurs, or has a non-negative or negative forest-cover association, in landscapes with less forest. That can be ecological tolerance, behavioral flexibility, or simply a range and climate that coincide with suburban southern New England.

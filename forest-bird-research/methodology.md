@@ -73,3 +73,11 @@ County-equivalents received an unweighted mean of min–max scores for remaining
 - Official USGS hierarchical observer models were not refit; published 1966–2022 trends were used as an independent column.
 - Evolutionary analyses were not performed.
 - MassWildlife BioMap polygons were not downloaded in this run (optional MA comparison remains a documented next step, not a silent claim).
+
+## 8. Figures
+
+`src/visualization.py` writes numbered PNGs to `figures/`, copies maps to `maps/`, and copies all charts to `website/data/`. Captions are stored in `figures/captions.json`. Figures 01–15 are the core set; 16–22 are supplements (specialist map, forest-quartile boxes, Shannon scatter, driver map, population-change scatter, annual loss by state, loss-hotspot quintile). Shannon/Simpson versus forest were computed as descriptive extras and were **not** part of the H1 support rule.
+
+## 9. Photographs
+
+`src/download_photos.py` fetches Wikimedia Commons thumbnails only when the file license is public domain (or CC BY for the Black-throated Green Warbler fallback). License, artist, and Commons URL are logged in `data/metadata/photo_licenses.csv`. Photographs are illustrations, not data.

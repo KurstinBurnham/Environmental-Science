@@ -15,6 +15,7 @@
 | PIF not used | 404 in download log | Keep |
 | eBird not used | documented | Keep |
 | BioMap not shown | not downloaded | Keep; do not imply comparison |
-| Photos omitted | license not confirmed | Keep |
+| Photos | Wikimedia Commons PD files plus one CC BY-SA warbler; `data/metadata/photo_licenses.csv` | Keep; do not use unlicensed images |
+| Shannon/Simpson vs forest | `h1_forest_vs_richness.json` diversity fields | Descriptive only; not an H1 claim |
 
 Website numbers were copied from these JSON/CSV files after the pipeline ran.

@@ -56,3 +56,7 @@ Route table joined to 20 km buffer forest metrics and the county of the start po
 ## `results/county_conservation_score.csv`
 
 Project-derived 0–1 scores. `priority_score_unweighted` is the mean of available min–max components. Not an official priority.
+
+## `data/metadata/photo_licenses.csv`
+
+Wikimedia Commons files used as species-page illustrations. Columns include Commons title, license short name, artist, page URL, and whether the file was used. Photographs are not analysis inputs.

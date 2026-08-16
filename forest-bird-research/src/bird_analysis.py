@@ -58,6 +58,12 @@ def main() -> None:
         "question": "Do routes with greater year-2000 tree-cover (forest %) have higher late-period observed richness?",
         "spearman": spearman_safe(d["late_richness"], d["forest2000_pct_of_land"]),
         "ols_unadjusted": fit_ols(d["late_richness"], d[["forest2000_pct_of_land"]]),
+        "shannon_spearman": spearman_safe(d["late_shannon"], d["forest2000_pct_of_land"]),
+        "simpson_spearman": spearman_safe(d["late_simpson"], d["forest2000_pct_of_land"]),
+        "diversity_note": (
+            "Shannon and Simpson are computed on BBS count-index proportions. "
+            "They were not part of the pre-specified H1 support rule."
+        ),
     }
     controls = [c for c in ["late_jun_temp_c", "pop_density_2024", "road_km_per_km2", "Latitude"] if c in d.columns]
     if controls and len(d) >= 10 * (1 + len(controls)):
